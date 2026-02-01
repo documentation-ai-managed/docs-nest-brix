@@ -1,0 +1,173 @@
+---
+title: Integrations and Extensions
+description: Connect Nest Brix with your favorite tools and services to enhance your documentation workflow. Learn how to set up third-party integrations and automate updates.
+---
+
+## Overview
+
+Nest Brix supports seamless integrations with popular services to keep your documentation synchronized, dynamic, and automated. You can sync changes from GitHub repositories, pull live data via APIs, receive notifications through webhooks, and embed external tools directly into your docs.
+
+<Callout kind="info">
+Enable integrations in your Nest Brix dashboard at `https://dashboard.example.com/settings/integrations`.
+</Callout>
+
+## Available Integrations
+
+Explore key integration options to supercharge your workflow.
+
+<Columns cols={2}>
+  <Card title="GitHub Sync" icon="github" href="#github-sync">
+    Automatically sync documentation from your GitHub repos to Nest Brix pages.
+  </Card>
+  <Card title="API Access" icon="api" href="#api-integrations">
+    Fetch dynamic content from external APIs into your docs.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Set up real-time notifications for doc updates and events.
+  </Card>
+  <Card title="Embeds" icon="link" href="#embeds">
+    Embed tools like Figma, YouTube, or Notion seamlessly.
+  </Card>
+</Columns>
+
+## GitHub Version Control Sync
+
+Sync your GitHub repository with Nest Brix to keep documentation in sync with code changes.
+
+<Steps>
+  <Step title="Connect GitHub" icon="github">
+    Navigate to dashboard settings and authorize Nest Brix with your GitHub account.
+  </Step>
+  <Step title="Select Repository" icon="package">
+    Choose the repo containing your Markdown docs.
+  </Step>
+  <Step title="Configure Sync" icon="settings">
+    Set sync frequency (e.g., on push) and branch (`main`).
+  </Step>
+</Steps>
+
+```mermaid
+graph LR
+    A[GitHub Push] --> B[Nest Brix Webhook]
+    B --> C[Parse Markdown]
+    C --> D[Update Docs]
+    D --> E[Publish Changes]
+```
+
+## API Integrations for Dynamic Content
+
+Pull live data into your Nest Brix pages using the REST API.
+
+<ParamField path="repo" param-type="string" required="true">
+  GitHub repository name in format `owner/repo`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/docs/sync', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      repo: 'your-org/docs-repo',
+      branch: 'main'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ````
+
+  ````python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+  }
+  data = {
+      'repo': 'your-org/docs-repo',
+      'branch': 'main'
+  }
+  response = requests.post('https://api.example.com/v1/docs/sync', json=data, headers=headers)
+  print(response.json())
+  ````
+</CodeGroup>
+
+## Webhook Setup for Notifications
+
+Configure webhooks to receive events like page updates or new versions.
+
+<Tabs>
+  <Tab title="GitHub Webhook" icon="github">
+    <Steps>
+      <Step title="Create Webhook">
+        In GitHub repo settings, add `https://api.example.com/v1/webhooks/github` as payload URL.
+      </Step>
+      <Step title="Select Events">
+        Choose `push` and `pull_request` events.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Custom Endpoint" icon="zap">
+    Use this cURL to test:
+
+    ````bash
+    curl -X POST https://api.example.com/v1/webhooks/notify \
+      -H "Content-Type: application/json" \
+      -d '{
+        "event": "doc_updated",
+        "page_id": "12345"
+      }'
+    ````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+Test webhooks in the Nest Brix dashboard before going live.
+</Callout>
+
+## Embedding External Services
+
+Embed third-party content directly into your Nest Brix pages.
+
+<Expandable title="Figma Embed" default-open="true">
+  Copy the embed code from Figma:
+
+  ```
+  <iframe style="border: none; border-radius: 10px;" width="100%" height="450" src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/file/YOUR_FILE_ID/YOUR_FILE_NAME"></iframe>
+  ```
+
+  Paste it into a Nest Brix page Markdown block.
+</Expandable>
+
+<Expandable title="YouTube Video">
+  Use standard iframe syntax:
+
+  ```
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+  ```
+</Expandable>
+
+## Best Practices
+
+- Use environment variables for API keys: `process.env.API_KEY`.
+- Monitor integration logs in the dashboard.
+- Start with test repos to avoid disrupting production docs.
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up in minutes.
+  </Card>
+  <Card title="API Reference" icon="book-open" href="/authentication">
+    Full API details.
+  </Card>
+  <Card title="Support" icon="help-circle" href="/help-center">
+    Get help fast.
+  </Card>
+</Columns>

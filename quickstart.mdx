@@ -1,0 +1,139 @@
+---
+title: Getting Started with Nest Brix
+description: Set up your Nest Brix account and create your first documentation space in minutes. Follow these steps to start organizing your project docs right away.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+Ensure you have:
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: Existing Markdown files or Google Docs for import
+</Callout>
+
+Nest Brix makes it easy to organize your project documentation. Follow these steps to register, create your first workspace, import content, and navigate the editor.
+
+## Step 1: Sign Up and Log In
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Open your browser and go to `https://app.nestbrix.com`.
+
+    Click **Sign Up** in the top right corner.
+  </Step>
+  <Step title="Create Account" icon="user-plus">
+    Enter your email, full name, and a secure password.
+
+    Verify your email by clicking the link sent to your inbox.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to `https://app.nestbrix.com` and sign in with your credentials.
+
+    You'll land on the main dashboard.
+  </Step>
+</Steps>
+
+## Step 2: Create Your First Documentation Workspace
+
+<Steps>
+  <Step title="New Workspace" icon="plus">
+    From the dashboard, click **New Workspace**.
+
+    Enter a name like `My Project Docs` and select a description.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Choose your preferred theme (light/dark) and default language.
+
+    Click **Create Workspace** to generate it.
+  </Step>
+  <Step title="Access Workspace" icon="folder">
+    Your new workspace opens automatically. Bookmark `https://app.nestbrix.com/workspaces/my-project-docs` for quick access.
+  </Step>
+</Steps>
+
+## Step 3: Import Existing Documents
+
+Import your current docs seamlessly with these methods.
+
+<Tabs>
+  <Tab title="Markdown Files" icon="file-text">
+    <Steps>
+      <Step title="Upload Files">
+        In your workspace, click **Import** > **Markdown**.
+
+        Drag and drop `.md` or `.mdx` files or browse to select them.
+      </Step>
+      <Step title="Review and Save">
+        Preview the imported content, then click **Save All**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Google Docs" icon="file">
+    <Steps>
+      <Step title="Connect Google">
+        Authorize Nest Brix with your Google account via **Import** > **Google Docs**.
+      </Step>
+      <Step title="Select Docs">
+        Choose documents and import. They convert to editable MDX format.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="GitHub Repo" icon="github">
+    ```bash
+    # Clone your repo locally first, then upload Markdown files
+    git clone https://github.com/yourusername/your-docs-repo.git
+    ```
+    Use the Markdown import method above for files from GitHub.
+  </Tab>
+</Tabs>
+
+## Step 4: Basic Navigation and Editor Essentials
+
+<Expandable title="Workspace Navigation" default-open="true">
+  Use the sidebar to:
+  - View document tree
+  - Search across docs (`Ctrl+K`)
+  - Switch workspaces
+
+  Top bar includes **Publish**, **Settings**, and **Export**.
+</Expandable>
+
+<Expandable title="Editor Basics">
+  The MDX editor supports:
+  - Live preview
+  - Syntax highlighting
+  - Components like `<Callout>`, `<Steps>`
+
+  Example snippet:
+  ````mdx
+  ## Hello World
+
+  <Callout kind="success">
+    Your first doc is live!
+  </Callout>
+  ````
+</Expandable>
+
+<Callout kind="tip">
+  Pro tip: Use keyboard shortcuts like `Ctrl+S` to save and `Ctrl+/` for commands.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Customize Your Docs" icon="edit-3" href="/introduction">
+    Learn advanced editing and components.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/authentication">
+    Set up authentication and invites.
+  </Card>
+  <Card title="Publish and Share" icon="share-2" href="#">
+    Deploy your site with one click.
+  </Card>
+  <Card title="API Integration" icon="zap" href="#">
+    Automate with Nest Brix APIs.
+  </Card>
+</Columns>
+
+You're now ready to build organized documentation! Explore your workspace and start creating.

@@ -1,0 +1,118 @@
+---
+title: Core Features of Nest Brix
+description: Explore the main capabilities of Nest Brix that help you build, collaborate on, and publish professional documentation. Dive into use cases for efficient doc management.
+---
+
+## Overview
+
+Nest Brix provides powerful tools to streamline your documentation workflow. You organize content into intuitive hierarchies, collaborate seamlessly with teams, track changes with version control, and publish polished sites effortlessly. These features enable efficient management for projects of any scale.
+
+<Columns cols={3}>
+  <Card title="Organize Docs" icon="layers" href="#document-organization">
+    Build nested structures for clear navigation.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration-tools">
+    Edit and review in real-time.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes like code.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchies
+
+Create structured documentation spaces with folders, pages, and subpages. Nest Brix supports unlimited nesting, tagging, and search to keep content accessible.
+
+<Callout kind="tip">
+  Use hierarchies to mirror your project's architecture, such as `/api/reference` or `/guides/advanced`.
+</Callout>
+
+Follow these steps to set up your first hierarchy:
+
+<Steps>
+  <Step title="Create Workspace" icon="folder">
+    Start a new documentation space from the dashboard.
+  </Step>
+  <Step title="Add Folders" icon="plus">
+    Nest folders like `Features` > `Core` > `Authentication`.
+  </Step>
+  <Step title="Link Pages" icon="link">
+    Connect pages with automatic sidebar navigation.
+  </Step>
+</Steps>
+
+## Collaboration Tools for Teams
+
+Invite team members to co-edit docs with role-based permissions. Features include real-time cursors, comments, and @mentions for efficient reviews.
+
+<Tabs>
+  <Tab title="Editor Roles" icon="users">
+    Assign `Viewer`, `Editor`, or `Admin` permissions.
+
+    | Role    | Edit Access | Publish | Delete |
+    |---------|-------------|---------|--------|
+    | Viewer  | No         | No     | No    |
+    | Editor  | Yes        | No     | No    |
+    | Admin   | Yes        | Yes    | Yes   |
+  </Tab>
+  <Tab title="Review Workflow" icon="eye">
+    Use inline comments and suggestions.
+
+````jsx
+// Example comment in MDX
+This feature supports `{customHooks}` for extensibility.
+````
+  </Tab>
+</Tabs>
+
+## Version Control and Editing Features
+
+Nest Brix integrates Git-like version control. You commit changes, branch docs, and revert edits without losing history.
+
+<CodeGroup tabs="CLI,REST API">
+````bash
+# Create a new branch for docs
+nest-brix branch create feature/release-notes
+
+# Commit changes
+nest-brix commit -m "Add authentication guide"
+````
+
+````javascript
+// API endpoint for branching
+const response = await fetch('https://api.example.com/v1/docs/branch', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ name: 'feature/release-notes' })
+});
+````
+</CodeGroup>
+
+<ParamField path="branch" param-type="string" required="true">
+  Name of the new branch.
+</ParamField>
+
+## Publishing and Sharing Options
+
+Publish docs as static sites or share private previews. Options include custom domains, password protection, and embeds.
+
+```mermaid
+graph TD
+    A[Draft Docs] --> B{Publish?}
+    B -- Yes --> C[Live Site]
+    B -- No --> D[Share Preview]
+    C --> E[Custom Domain]
+    D --> F[Password Link]
+```
+
+<Expandable title="Advanced Publishing" default-open="false">
+  Configure webhooks for CI/CD integration.
+
+  <ParamField header="X-Webhook-Secret" param-type="string" required="false">
+    Verify incoming webhooks.
+  </ParamField>
+</Expandable>
+
+<Callout kind="success">
+  Start with a test publish to `https://dashboard.example.com/preview` before going live.
+</Callout>

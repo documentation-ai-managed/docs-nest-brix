@@ -1,0 +1,101 @@
+---
+title: Introduction to Nest Brix
+description: Discover Nest Brix, a powerful documentation platform for organizing and managing your project documentation with ease. Learn about its key features and how it streamlines your workflow.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+Nest Brix provides a centralized space to organize, manage, and collaborate on your project documentation. You create structured docs, embed code examples, and share knowledge with your team effortlessly. It supports Markdown, MDX components, and integrates seamlessly with your workflow, saving time on documentation maintenance.
+
+Key benefits include real-time collaboration for teams, powerful search for developers, and customizable branding to match your identity. With Nest Brix, you streamline onboarding, reduce knowledge silos, and keep documentation always up-to-date.
+
+## Key Features
+
+Nest Brix offers powerful tools to enhance your documentation experience.
+
+<Columns cols={3}>
+  <Card title="Easy Organization" icon="folder" href="#organization">
+    Structure your docs with hierarchies, tags, and search. Find information instantly without digging through files.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Invite team members, assign roles, and track changes in real-time. Perfect for remote and distributed teams.
+  </Card>
+  <Card title="Rich Components" icon="components" href="#components">
+    Use interactive elements like tabs, steps, and code groups to make docs engaging and interactive.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Maintain consistency with your brand using the primary color `#9EFF00`.
+
+```css
+:root {
+  --brand-primary: #9EFF00;
+  --brand-primary-rgb: 158, 255, 0;
+}
+
+.button {
+  background-color: var(--brand-primary);
+  color: black;
+}
+```
+
+Apply this color to buttons, highlights, and accents. Avoid overuse to preserve readability.
+
+<Callout kind="tip">
+  Test your customizations in a preview mode before publishing.
+</Callout>
+
+## Quick Start
+
+Get started with Nest Brix in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com` with your email. Verify your account to unlock full features.
+  </Step>
+  <Step title="Set Up Workspace" icon="settings">
+    Create a new workspace and invite your team. Configure branding with your `#9EFF00` color.
+  </Step>
+  <Step title="Add First Doc" icon="file-plus">
+    Upload Markdown files or start writing directly. Use the editor to add components like this steps guide.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Preview, publish, and share your docs. Embed them in your apps or send links to your team.
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore more in these sections:
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Dive into detailed setup and first project.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs with API keys and auth flows.
+  </Card>
+  <Card title="Configuration" icon="sliders" href="/configuration">
+    Customize settings and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Customization" default-open="false">
+  For deeper branding, override CSS variables in your workspace settings. Use `{brand-primary}` in your stylesheets for dynamic theming.
+
+  ```javascript
+  const theme = {
+    primary: '#9EFF00',
+    secondary: '#00FF9E'
+  };
+  ```
+</Expandable>

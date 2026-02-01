@@ -1,0 +1,134 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and bug fixes in Nest Brix. Stay informed about new features and changes across recent versions.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+Nest Brix releases follow semantic versioning. Check the tags below for breaking changes before upgrading.
+</Callout>
+
+Stay current with the latest enhancements to your project documentation space. Each release includes new features for better organization, performance improvements, and critical bug fixes.
+
+<Columns cols={3}>
+  <Card title="Latest: v1.2.0" icon="zap" href="#v120">
+    Real-time collaboration and UI enhancements.
+  </Card>
+  <Card title="v1.1.0" icon="settings" href="#v110">
+    Performance optimizations and bug fixes.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for teams editing docs simultaneously
+- Introduced customizable themes with your brand color `#9EFF00`
+- New search indexing for faster document discovery
+
+## Improvements
+
+- Enhanced markdown editor with live preview
+- Better mobile responsiveness for documentation viewing
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "improvement"]}>
+
+## Bug Fixes
+
+- Fixed document versioning conflicts during concurrent edits
+- Resolved export to PDF rendering issues with images
+- Corrected sidebar navigation glitches on refresh
+
+## Improvements
+
+- Optimized page load times by `>30%`
+- Added keyboard shortcuts for common actions like `Ctrl+S`
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation organizer with folders and tags
+- Integrated MDX support for rich components
+- Basic API for programmatic document management at `https://api.example.com/docs`
+
+## Breaking Changes
+
+- Updated config format from JSON to YAML
+- Removed legacy v0.x import endpoints
+
+**Migration Note:** Update your config files as shown below.
+
+<CodeGroup tabs="Before,After">
+  ```json
+  {
+    "theme": "light",
+    "features": ["search"]
+  }
+  ```
+  ```yaml
+  theme: light
+  features:
+    - search
+  ```
+</CodeGroup>
+
+</Update>
+
+## How to Upgrade
+
+Follow these steps to update Nest Brix safely.
+
+<Steps>
+  <Step title="Backup" icon="database">
+    Export your current documentation to avoid data loss.
+  </Step>
+  <Step title="Update Package" icon="download">
+    ```bash
+    npm install nest-brix@latest
+    ```
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Check release notes for breaking changes and run:
+    
+````bash
+npx nest-brix migrate
+````
+  </Step>
+  <Step title="Test" icon="check-circle">
+    Verify your docs render correctly.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Subscribe to our updates via the dashboard at `https://dashboard.example.com/notifications` to never miss a release.
+</Callout>
+
+## View Changes by Category
+
+<Tabs>
+  <Tab title="Features" icon="star">
+    Explore all feature releases across versions.
+    
+    | Version | Key Features |
+    |---------|--------------|
+    | v1.2.0 | Real-time collab, themes |
+    | v1.0.0 | MDX support, API |
+  </Tab>
+  <Tab title="Bug Fixes" icon="bug">
+    Critical fixes that improve stability.
+    
+    | Version | Fixes |
+    |---------|--------|
+    | v1.1.0 | Versioning, PDF export |
+  </Tab>
+</Tabs>
